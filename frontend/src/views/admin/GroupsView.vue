@@ -2,6 +2,22 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
+        <div class="space-y-4">
+          <!-- Page Head Band -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+            <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              {{ t('nav.groups') }}
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-200">
+                {{ t('common.total') }}
+                <span class="text-sm font-bold">{{ pagination.total }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Toolbar Card -->
+          <div class="card px-4 py-3">
         <div
           class="flex flex-col justify-between gap-4 lg:flex-row lg:items-start"
         >
@@ -110,6 +126,8 @@
               <Icon name="plus" size="md" class="mr-2" />
               {{ t("admin.groups.createGroup") }}
             </button>
+          </div>
+        </div>
           </div>
         </div>
       </template>
@@ -703,7 +721,7 @@
           <!-- Subscription limits (only show when subscription type is selected) -->
           <div
             v-if="createForm.subscription_type === 'subscription'"
-            class="space-y-4 border-l-2 border-primary-200 pl-4 dark:border-primary-800"
+            class="grid gap-4 border-l-2 border-primary-200 pl-4 dark:border-primary-800 sm:grid-cols-3"
           >
             <div>
               <label class="input-label">{{
@@ -2299,7 +2317,7 @@
           <!-- Subscription limits (only show when subscription type is selected) -->
           <div
             v-if="editForm.subscription_type === 'subscription'"
-            class="space-y-4 border-l-2 border-primary-200 pl-4 dark:border-primary-800"
+            class="grid gap-4 border-l-2 border-primary-200 pl-4 dark:border-primary-800 sm:grid-cols-3"
           >
             <div>
               <label class="input-label">{{

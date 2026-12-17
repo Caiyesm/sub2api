@@ -1,8 +1,23 @@
 <template>
   <AppLayout>
     <TablePageLayout>
-      <!-- Single Row: Search, Filters, and Actions -->
       <template #filters>
+        <div class="space-y-4">
+          <!-- Page Head Band -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+            <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              {{ t('nav.users') }}
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-200">
+                {{ t('common.total') }}
+                <span class="text-sm font-bold">{{ pagination.total }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Toolbar Card: Search, Filters, and Actions -->
+          <div class="card px-4 py-3">
         <div class="flex flex-wrap items-center gap-3">
           <!-- Left: Search + Active Filters -->
           <div class="flex min-w-0 basis-full flex-wrap items-center gap-3 md:basis-auto md:flex-1">
@@ -268,6 +283,8 @@
               <Icon name="plus" size="md" class="mr-2 shrink-0" />
               {{ t('admin.users.createUser') }}
             </button>
+          </div>
+        </div>
           </div>
         </div>
       </template>

@@ -2,6 +2,22 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
+        <div class="space-y-4">
+          <!-- Page Head Band -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+            <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              {{ t('nav.channelManagement') }}
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-200">
+                {{ t('common.total') }}
+                <span class="text-sm font-bold">{{ pagination.total }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Toolbar Card -->
+          <div class="card px-4 py-3">
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <!-- Left: Search + Filters -->
           <div class="flex flex-1 flex-wrap items-center gap-3">
@@ -43,6 +59,8 @@
               <Icon name="plus" size="md" class="mr-2" />
               {{ t('admin.channels.createChannel', 'Create Channel') }}
             </button>
+          </div>
+        </div>
           </div>
         </div>
       </template>
@@ -175,16 +193,24 @@
         <form id="channel-form" @submit.prevent="handleSubmit" class="flex-1 overflow-y-auto pt-4">
           <!-- Basic Settings Tab -->
           <div v-show="activeTab === 'basic'" class="space-y-5">
-            <!-- Name -->
-            <div>
-              <label class="input-label">{{ t('admin.channels.form.name', 'Name') }} <span class="text-red-500">*</span></label>
-              <input
-                v-model="form.name"
-                type="text"
-                required
-                class="input"
-                :placeholder="t('admin.channels.form.namePlaceholder', 'Enter channel name')"
-              />
+            <!-- Name + Status -->
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="input-label">{{ t('admin.channels.form.name', 'Name') }} <span class="text-red-500">*</span></label>
+                <input
+                  v-model="form.name"
+                  type="text"
+                  required
+                  class="input"
+                  :placeholder="t('admin.channels.form.namePlaceholder', 'Enter channel name')"
+                />
+              </div>
+
+              <!-- Status (edit only) -->
+              <div v-if="editingChannel">
+                <label class="input-label">{{ t('admin.channels.form.status', 'Status') }}</label>
+                <Select v-model="form.status" :options="statusEditOptions" />
+              </div>
             </div>
 
             <!-- Description -->
@@ -198,12 +224,8 @@
               ></textarea>
             </div>
 
-            <!-- Status (edit only) -->
-            <div v-if="editingChannel">
-              <label class="input-label">{{ t('admin.channels.form.status', 'Status') }}</label>
-              <Select v-model="form.status" :options="statusEditOptions" />
-            </div>
-
+            <!-- Toggles: Model Restriction + Expose Response Model -->
+            <div class="grid gap-5 sm:grid-cols-2">
             <!-- Model Restriction -->
             <div>
               <label class="flex items-center gap-2 cursor-pointer">
@@ -233,6 +255,7 @@
               <p class="mt-1 ml-6 text-xs text-gray-400">
                 {{ t('admin.channels.form.exposeResponseModelHint') }}
               </p>
+            </div>
             </div>
 
             <!-- Billing Basis -->

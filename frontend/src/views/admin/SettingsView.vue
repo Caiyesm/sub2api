@@ -1,6 +1,6 @@
 <template>
   <AppLayout>
-    <div class="mx-auto max-w-6xl space-y-6">
+    <div class="mx-auto w-full max-w-[1440px] space-y-6">
       <!-- Loading State -->
       <div v-if="loading" class="flex items-center justify-center py-12">
         <div
@@ -10,7 +10,8 @@
 
       <!-- Settings Form -->
       <form v-else @submit.prevent="saveSettings" class="space-y-6" novalidate>
-        <!-- Tab Navigation -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <!-- Tab Navigation (left rail on desktop) -->
         <div class="settings-tabs-shell">
           <nav
             class="settings-tabs-scroll"
@@ -44,6 +45,8 @@
           </nav>
         </div>
 
+        <!-- Tab Panels Column -->
+        <div class="min-w-0 flex-1 space-y-6">
         <!-- Tab: Security — Admin API Key -->
         <div v-show="activeTab === 'security'" class="space-y-6">
           <AdminAccessKeysSettings />
@@ -8899,6 +8902,8 @@
             }}
           </button>
         </div>
+        </div>
+        </div>
       </form>
 
       <!-- Provider dialogs placed outside the settings form to prevent form submission bubbling -->
@@ -13318,6 +13323,34 @@ watch(
 
   .settings-tab-icon {
     @apply h-6 w-6;
+  }
+}
+
+/* ============ 桌面端：左侧分区导航轨 ============ */
+@media (min-width: 1024px) {
+  .settings-tabs-shell {
+    @apply w-60 shrink-0;
+  }
+
+  .settings-tabs-scroll {
+    @apply overflow-visible;
+  }
+
+  .settings-tabs {
+    @apply min-w-0 flex-col items-stretch gap-1.5;
+  }
+
+  .settings-tab {
+    @apply h-11 w-full min-w-0 flex-none justify-start px-3 text-sm;
+  }
+
+  .settings-tab.settings-tab-active::after {
+    top: 0.65rem;
+    right: auto;
+    bottom: 0.65rem;
+    left: 0.3rem;
+    width: 2px;
+    height: auto;
   }
 }
 

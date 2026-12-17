@@ -2,6 +2,29 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
+        <div class="space-y-4">
+          <!-- Page Head Band -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+            <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              {{ t('nav.accounts') }}
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-200">
+                {{ t('common.total') }}
+                <span class="text-sm font-bold">{{ pagination.total }}</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/30 dark:text-primary-200">
+                {{ t('admin.accounts.columns.groups') }}
+                <span class="text-sm font-bold">{{ groups.length }}</span>
+              </span>
+              <span v-if="selIds.length" class="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-3 py-1 text-xs font-medium text-white">
+                {{ t('admin.accounts.selectedCount', { count: selIds.length }) }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Toolbar Card -->
+          <div class="card px-4 py-3">
         <div class="flex flex-wrap-reverse items-start justify-between gap-3">
           <AccountTableFilters
             v-model:searchQuery="params.search"
@@ -161,6 +184,7 @@
             </template>
           </AccountTableActions>
         </div>
+          </div>
         <div
           v-if="hasPendingListSync"
           class="mt-2 flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-700/40 dark:bg-amber-900/20 dark:text-amber-200"
@@ -172,6 +196,7 @@
           >
             {{ t('admin.accounts.listPendingSyncAction') }}
           </button>
+        </div>
         </div>
       </template>
       <template #table>
