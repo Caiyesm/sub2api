@@ -17,7 +17,7 @@
   }
 
   body {
-    @apply bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-gray-100;
+    @apply bg-[#F4F6FA] text-gray-900 dark:bg-dark-950 dark:text-gray-100;
     @apply min-h-screen;
   }
 
@@ -84,6 +84,19 @@
     @apply text-white shadow-md shadow-primary-500/25;
     @apply hover:from-primary-600 hover:to-primary-700 hover:shadow-lg hover:shadow-primary-500/30;
     @apply dark:shadow-primary-500/20;
+  }
+
+  /* F 柔和 SaaS 品牌渐变按钮：靛蓝 → 青，渐变只用于主按钮/关键强调 */
+  .btn-gradient {
+    background: linear-gradient(135deg, #5b5bd6 0%, #22b8cf 100%);
+    color: #fff;
+    box-shadow:
+      0 1px 3px rgba(16, 24, 40, 0.04),
+      0 8px 24px rgba(16, 24, 40, 0.06);
+  }
+
+  .btn-gradient:hover {
+    filter: brightness(1.08);
   }
 
   .btn-secondary {
@@ -218,7 +231,7 @@
   .glass-card {
     @apply bg-white/70 dark:bg-dark-800/70;
     @apply backdrop-blur-xl;
-    @apply rounded-2xl;
+    @apply rounded-card;
     @apply border border-white/20 dark:border-dark-700/50;
     @apply shadow-glass;
     @apply transition-all duration-300;
@@ -227,7 +240,7 @@
   /* ============ 卡片样式 ============ */
   .card {
     @apply bg-white dark:bg-dark-800/50;
-    @apply rounded-2xl;
+    @apply rounded-card;
     @apply border border-gray-100 dark:border-dark-700/50;
     @apply shadow-card;
     @apply transition-all duration-300;

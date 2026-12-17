@@ -1,9 +1,9 @@
 <template>
   <aside
-    class="sidebar"
+    class="sidebar m-4 overflow-hidden rounded-[18px] border border-gray-100 shadow-card dark:border-dark-800"
     :class="[
       sidebarCollapsed ? 'w-[72px]' : 'w-64',
-      { '-translate-x-full lg:translate-x-0': !mobileOpen }
+      { '-translate-x-[calc(100%+2rem)] lg:translate-x-0': !mobileOpen }
     ]"
   >
     <!-- Logo/Brand -->
@@ -1097,6 +1097,12 @@ onBeforeUnmount(() => {
   opacity: 0;
   transform: translateX(-4px);
   pointer-events: none;
+}
+
+/* F 柔和 SaaS：菜单选中态改为黑色胶囊（覆盖 style.css 的全局 .sidebar-link-active） */
+.sidebar-link-active {
+  @apply rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900;
+  @apply hover:bg-neutral-800 hover:text-white dark:hover:bg-gray-100 dark:hover:text-neutral-900;
 }
 
 /* Custom SVG icon in sidebar: constrain size without overriding uploaded SVG colors */
