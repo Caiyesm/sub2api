@@ -2,7 +2,8 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="card space-y-3 px-4 py-3 shadow-card">
+          <div class="flex flex-wrap items-center gap-3">
           <!-- Left: Search + Filters -->
           <div class="flex-1 sm:max-w-64">
             <input
@@ -26,8 +27,9 @@
             @change="loadCodes"
           />
 
+          </div>
           <!-- Right: Action buttons -->
-          <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
+          <div class="flex flex-wrap items-center justify-end gap-2 border-t border-gray-100 pt-3 dark:border-dark-700">
             <button
               @click="loadCodes"
               :disabled="loading"
@@ -356,7 +358,7 @@
                 />
               </div>
             </template>
-            <div>
+            <div class="border-t border-gray-100 pt-4 dark:border-dark-700">
               <label class="input-label">{{ t('admin.redeem.codeExpiry') }}</label>
               <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
                 <button
@@ -385,7 +387,7 @@
                 :placeholder="t('admin.redeem.customExpiryDays')"
               />
             </div>
-            <div>
+            <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700">
               <label class="input-label">{{ t('admin.redeem.count') }}</label>
               <input
                 v-model.number="generateForm.count"

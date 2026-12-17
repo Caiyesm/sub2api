@@ -2,7 +2,8 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="card space-y-3 px-4 py-3 shadow-card">
+          <div class="flex flex-wrap items-center gap-3">
           <!-- Left: Search + Filters -->
           <div class="flex-1 sm:max-w-64">
             <input
@@ -20,8 +21,9 @@
             @change="loadCodes"
           />
 
+          </div>
           <!-- Right: Action buttons -->
-          <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
+          <div class="flex flex-wrap items-center justify-end gap-2 border-t border-gray-100 pt-3 dark:border-dark-700">
             <button
               @click="loadCodes"
               :disabled="loading"
@@ -176,6 +178,7 @@
             :placeholder="t('admin.promo.codePlaceholder')"
           />
         </div>
+        <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700 sm:grid-cols-2">
         <div>
           <label class="input-label">{{ t('admin.promo.bonusAmount') }}</label>
           <input
@@ -199,7 +202,8 @@
             class="input"
           />
         </div>
-        <div>
+        </div>
+        <div class="border-t border-gray-100 pt-4 dark:border-dark-700">
           <label class="input-label">
             {{ t('admin.promo.expiresAt') }}
             <span class="ml-1 text-xs font-normal text-gray-400">({{ t('common.optional') }})</span>
@@ -251,6 +255,7 @@
             class="input font-mono uppercase"
           />
         </div>
+        <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700 sm:grid-cols-2">
         <div>
           <label class="input-label">{{ t('admin.promo.bonusAmount') }}</label>
           <input
@@ -274,6 +279,8 @@
             class="input"
           />
         </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700 sm:grid-cols-2">
         <div>
           <label class="input-label">{{ t('admin.promo.status') }}</label>
           <Select v-model="editForm.status" :options="statusOptions" />
@@ -289,7 +296,8 @@
             class="input"
           />
         </div>
-        <div>
+        </div>
+        <div class="border-t border-gray-100 pt-4 dark:border-dark-700">
           <label class="input-label">
             {{ t('admin.promo.notes') }}
             <span class="ml-1 text-xs font-normal text-gray-400">({{ t('common.optional') }})</span>
@@ -330,7 +338,7 @@
         <div
           v-for="usage in usages"
           :key="usage.id"
-          class="flex items-center justify-between rounded-lg border border-gray-200 p-3 dark:border-dark-600"
+          class="flex items-center justify-between rounded-card border border-gray-200 p-4 dark:border-dark-600"
         >
           <div class="flex items-center gap-3">
             <div class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">

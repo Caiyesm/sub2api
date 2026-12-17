@@ -2,7 +2,8 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="card space-y-3 px-4 py-3 shadow-card">
+          <div class="flex flex-wrap items-center gap-3">
           <!-- Left: Search + Filters -->
           <div class="relative w-full sm:w-64">
             <Icon
@@ -36,8 +37,9 @@
             />
           </div>
 
+          </div>
           <!-- Right: All action buttons -->
-          <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
+          <div class="flex flex-wrap items-center justify-end gap-2 border-t border-gray-100 pt-3 dark:border-dark-700">
             <button
               @click="loadProxies"
               :disabled="loading"
@@ -437,6 +439,7 @@
         @submit.prevent="handleCreateProxy"
         class="space-y-5"
       >
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label class="input-label">{{ t('admin.proxies.name') }}</label>
           <input
@@ -450,6 +453,7 @@
         <div>
           <label class="input-label">{{ t('admin.proxies.protocol') }}</label>
           <Select v-model="createForm.protocol" :options="protocolSelectOptions" />
+        </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
@@ -475,7 +479,7 @@
             />
           </div>
         </div>
-        <div>
+        <div class="border-t border-gray-100 pt-5 dark:border-dark-700">
           <label class="input-label">{{ t('admin.proxies.username') }}</label>
           <input
             v-model="createForm.username"
@@ -502,7 +506,7 @@
             </button>
           </div>
         </div>
-        <div>
+        <div class="border-t border-gray-100 pt-5 dark:border-dark-700">
           <label class="input-label">{{ t('admin.proxies.expiresAt') }}</label>
           <div class="mb-2 flex flex-wrap gap-2">
             <button
@@ -683,6 +687,7 @@
         @submit.prevent="handleUpdateProxy"
         class="space-y-5"
       >
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label class="input-label">{{ t('admin.proxies.name') }}</label>
           <input v-model="editForm.name" type="text" required class="input" />
@@ -690,6 +695,7 @@
         <div>
           <label class="input-label">{{ t('admin.proxies.protocol') }}</label>
           <Select v-model="editForm.protocol" :options="protocolSelectOptions" />
+        </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
@@ -708,7 +714,7 @@
             />
           </div>
         </div>
-        <div>
+        <div class="border-t border-gray-100 pt-5 dark:border-dark-700">
           <label class="input-label">{{ t('admin.proxies.username') }}</label>
           <input v-model="editForm.username" type="text" class="input" />
         </div>
@@ -731,11 +737,11 @@
             </button>
           </div>
         </div>
-        <div>
+        <div class="border-t border-gray-100 pt-5 dark:border-dark-700">
           <label class="input-label">{{ t('admin.proxies.status') }}</label>
           <Select v-model="editForm.status" :options="editStatusOptions" />
         </div>
-        <div>
+        <div class="border-t border-gray-100 pt-5 dark:border-dark-700">
           <label class="input-label">{{ t('admin.proxies.expiresAt') }}</label>
           <div class="mb-2 flex flex-wrap gap-2">
             <button

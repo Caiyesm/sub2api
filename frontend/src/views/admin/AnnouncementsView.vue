@@ -2,7 +2,8 @@
   <AppLayout>
     <TablePageLayout>
       <template #filters>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="card space-y-3 px-4 py-3 shadow-card">
+          <div class="flex flex-wrap items-center gap-3">
           <!-- Left: Search + Filters -->
           <div class="flex-1 sm:max-w-64">
             <input
@@ -20,8 +21,9 @@
             @change="handleStatusChange"
           />
 
+          </div>
           <!-- Right: Action buttons -->
-          <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
+          <div class="flex flex-wrap items-center justify-end gap-2 border-t border-gray-100 pt-3 dark:border-dark-700">
             <button
               @click="loadAnnouncements"
               :disabled="loading"
@@ -186,7 +188,7 @@
           <textarea v-model="form.content" rows="6" class="input" required></textarea>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700 md:grid-cols-2">
           <div>
             <label class="input-label">{{ t('admin.announcements.form.status') }}</label>
             <Select v-model="form.status" :options="statusOptions" />
@@ -198,7 +200,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 dark:border-dark-700 md:grid-cols-2">
           <div>
             <label class="input-label">{{ t('admin.announcements.form.startsAt') }}</label>
             <input v-model="form.starts_at_str" type="datetime-local" max="9999-12-31T23:59" class="input" />
@@ -211,10 +213,12 @@
           </div>
         </div>
 
-        <AnnouncementTargetingEditor
-          v-model="form.targeting"
-          :groups="subscriptionGroups"
-        />
+        <div class="border-t border-gray-100 pt-4 dark:border-dark-700">
+          <AnnouncementTargetingEditor
+            v-model="form.targeting"
+            :groups="subscriptionGroups"
+          />
+        </div>
       </form>
 
       <template #footer>

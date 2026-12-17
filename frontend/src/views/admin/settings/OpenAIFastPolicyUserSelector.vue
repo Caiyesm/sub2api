@@ -1,6 +1,6 @@
 <template>
-  <div ref="containerRef" class="relative">
-    <div v-if="selectedUserIds.length > 0" class="mb-2 flex flex-wrap gap-2">
+  <div ref="containerRef" class="card relative space-y-3 p-4">
+    <div v-if="selectedUserIds.length > 0" class="flex flex-wrap items-center gap-2 border-b border-gray-100 pb-3 dark:border-dark-700">
       <span
         v-for="userId in selectedUserIds"
         :key="userId"

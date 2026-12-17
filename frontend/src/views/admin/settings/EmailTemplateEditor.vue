@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <div
-      class="flex flex-col gap-3 border-b border-gray-100 px-6 py-4 dark:border-dark-700 lg:flex-row lg:items-start lg:justify-between"
+      class="flex flex-col gap-3 border-b border-gray-100 px-5 py-4 dark:border-dark-700 sm:px-6 lg:flex-row lg:items-start lg:justify-between"
     >
       <div>
         <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <div class="space-y-6 p-6">
+    <div class="space-y-6 p-5 sm:p-6">
       <div
         v-if="loadingList"
         class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
@@ -51,7 +51,9 @@
       </div>
 
       <template v-else>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 gap-4">
           <div>
             <label class="input-label" for="email-template-event">
               {{ t("admin.settings.emailTemplates.event") }}
@@ -89,8 +91,8 @@
                 {{ formatLocale(localeOption) }}
               </option>
             </select>
-          </div>
-        </div>
+            </div>
+            </div>
 
         <div
           v-if="selectedEventMeta"
@@ -126,7 +128,9 @@
             {{ selectedEventDescription }}
           </p>
         </div>
+          </div>
 
+          <div class="min-w-0 space-y-6">
         <div
           v-if="!eventOptions.length || !localeOptions.length"
           class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300"
@@ -134,7 +138,7 @@
           {{ t("admin.settings.emailTemplates.empty") }}
         </div>
 
-        <div v-else class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <div v-else class="grid grid-cols-1 gap-6">
           <div class="space-y-4">
             <div>
               <label class="input-label" for="email-template-subject">
@@ -222,6 +226,8 @@
             <p class="text-xs text-gray-500 dark:text-gray-400">
               {{ t("admin.settings.emailTemplates.previewSecurityHint") }}
             </p>
+          </div>
+        </div>
           </div>
         </div>
       </template>
