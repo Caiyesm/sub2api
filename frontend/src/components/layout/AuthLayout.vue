@@ -24,6 +24,11 @@
       ></div>
     </div>
 
+    <!-- Aero Shards Background (WebGPU, silent when unsupported) -->
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <AeroShards />
+    </div>
+
     <!-- Content Container -->
     <div class="relative z-10 w-full max-w-md">
       <!-- Logo/Brand -->
@@ -66,6 +71,7 @@
 import { computed, onMounted } from 'vue'
 import { useAppStore } from '@/stores'
 import { sanitizeUrl } from '@/utils/url'
+import AeroShards from '@/components/background/AeroShards.vue'
 
 const appStore = useAppStore()
 
