@@ -11,7 +11,7 @@
             <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ t('mcp.connectionDescription') }}</p>
           </div>
         </div>
-        <div class="mt-5">
+        <div class="mt-5 rounded-card border border-gray-100 bg-gray-50/60 p-4 dark:border-dark-700 dark:bg-dark-800/50">
           <label for="mcp-endpoint" class="input-label">{{ t('mcp.endpoint') }}</label>
           <div class="flex flex-col gap-2 sm:flex-row">
             <input id="mcp-endpoint" :value="endpoint" :placeholder="connectionLoading ? t('mcp.connectionLoading') : ''" class="input min-w-0 flex-1 font-mono text-sm" readonly />
@@ -21,11 +21,20 @@
             <p role="alert" class="text-sm text-red-600 dark:text-red-400">{{ connectionError }}</p>
             <button data-testid="retry-connection" class="btn btn-secondary btn-sm" type="button" :disabled="connectionLoading" @click="loadConnection">{{ t('common.refresh') }}</button>
           </div>
-          <ol class="mt-5 list-decimal space-y-2 pl-5 text-sm text-gray-600 dark:text-gray-300">
-            <li>{{ t('mcp.connectStep1') }}</li>
-            <li>{{ t('mcp.connectStep2') }}</li>
-            <li>{{ t('mcp.connectStep3') }}</li>
-          </ol>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-card border border-gray-100 bg-white p-4 dark:border-dark-700 dark:bg-dark-800/40">
+            <span aria-hidden="true" class="mb-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5b5bd6,#22b8cf)] text-[11px] font-bold text-white">1</span>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ t('mcp.connectStep1') }}</p>
+          </div>
+          <div class="rounded-card border border-gray-100 bg-white p-4 dark:border-dark-700 dark:bg-dark-800/40">
+            <span aria-hidden="true" class="mb-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5b5bd6,#22b8cf)] text-[11px] font-bold text-white">2</span>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ t('mcp.connectStep2') }}</p>
+          </div>
+          <div class="rounded-card border border-gray-100 bg-white p-4 dark:border-dark-700 dark:bg-dark-800/40">
+            <span aria-hidden="true" class="mb-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#5b5bd6,#22b8cf)] text-[11px] font-bold text-white">3</span>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ t('mcp.connectStep3') }}</p>
+          </div>
         </div>
         <p class="mt-5 border-t border-gray-100 pt-4 text-sm text-gray-500 dark:border-dark-700 dark:text-gray-400">{{ t('mcp.capabilities') }}</p>
       </section>
@@ -42,8 +51,8 @@
           <p v-if="loadError" role="alert" class="text-sm text-red-600 dark:text-red-400">{{ loadError }}</p>
           <p v-else-if="loading" role="status" class="py-8 text-center text-sm text-gray-500 dark:text-gray-400">{{ t('mcp.loading') }}</p>
           <p v-else-if="grants.length === 0" class="rounded-xl border border-dashed border-gray-200 px-4 py-10 text-center text-sm text-gray-500 dark:border-dark-700 dark:text-gray-400">{{ t('mcp.empty') }}</p>
-          <ul v-else class="divide-y divide-gray-100 dark:divide-dark-700">
-            <li v-for="grant in grants" :key="grant.id" class="flex items-start justify-between gap-4 py-5 first:pt-0 last:pb-0" :data-grant-id="grant.id">
+          <ul v-else class="space-y-3">
+            <li v-for="grant in grants" :key="grant.id" class="flex items-start justify-between gap-4 rounded-card border border-gray-100 bg-gray-50/60 p-4 dark:border-dark-700 dark:bg-dark-800/50" :data-grant-id="grant.id">
               <div class="min-w-0 space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="break-all font-medium text-gray-900 dark:text-white">{{ grant.client_name }}</span>

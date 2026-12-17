@@ -1,11 +1,11 @@
 <template>
-  <div class="mt-3 flex items-end justify-between">
+  <div class="mt-3 flex items-end justify-between rounded-xl bg-gray-50 px-3.5 py-3 dark:bg-dark-800/70">
     <div class="text-[11px] uppercase tracking-widest text-gray-400">
       {{ windowLabel }}
     </div>
     <div class="flex items-baseline gap-0.5">
       <span
-        class="text-3xl font-bold tabular-nums leading-none"
+        class="text-4xl font-bold tabular-nums leading-none"
         :style="colorStyle"
       >
         {{ displayValue }}

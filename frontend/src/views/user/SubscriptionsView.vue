@@ -31,27 +31,27 @@
           class="overflow-hidden rounded-card border bg-white shadow-card dark:bg-dark-800"
           :class="platformBorderClass(subscription.group?.platform || '')"
         >
-          <!-- Header -->
+          <!-- Header: gradient hero band -->
           <div
-            class="flex items-center justify-between border-b border-gray-100 p-4 dark:border-dark-700"
+            class="flex items-start justify-between gap-3 bg-[linear-gradient(135deg,#5b5bd6_0%,#22b8cf_100%)] p-5 text-white"
           >
-            <div class="flex items-center gap-3">
-              <div :class="['h-1.5 w-1.5 shrink-0 rounded-full', platformAccentDotClass(subscription.group?.platform || '')]" />
+            <div class="flex items-start gap-3">
+              <div :class="['mt-2 h-1.5 w-1.5 shrink-0 rounded-full ring-2 ring-white/50', platformAccentDotClass(subscription.group?.platform || '')]" />
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="font-semibold text-gray-900 dark:text-white">
+                  <h3 class="text-lg font-semibold text-white">
                     {{ subscription.group?.name || `Group #${subscription.group_id}` }}
                   </h3>
                   <span :class="['rounded-md border px-2 py-0.5 text-[11px] font-medium', platformBadgeClass(subscription.group?.platform || '')]">
                     {{ platformLabel(subscription.group?.platform || '') }}
                   </span>
                 </div>
-                <p v-if="subscription.group?.description" class="mt-0.5 text-xs text-gray-500 dark:text-dark-400">
+                <p v-if="subscription.group?.description" class="mt-0.5 text-xs text-white/75">
                   {{ subscription.group.description }}
                 </p>
-                <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-gray-400 dark:text-gray-500">
+                <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-white/70">
                   <span>{{ t('payment.planCard.rate') }}: ×{{ subscription.group?.rate_multiplier ?? 1 }}</span>
-                  <span v-if="subscriptionHasPeakRate(subscription)" class="text-amber-700 dark:text-amber-300">
+                  <span v-if="subscriptionHasPeakRate(subscription)" class="text-amber-200">
                     {{ t('payment.planCard.peakRate') }}: {{ subscriptionPeakRateLabel(subscription) }}
                   </span>
                 </div>
@@ -81,7 +81,7 @@
           </div>
 
           <!-- Usage Progress -->
-          <div class="space-y-4 p-4">
+          <div class="space-y-4 p-5">
             <!-- Expiration Info -->
             <div v-if="subscription.expires_at" class="flex items-center justify-between text-sm">
               <span class="text-gray-500 dark:text-dark-400">{{
@@ -100,8 +100,10 @@
               }}</span>
             </div>
 
+            <!-- Usage tiles: daily / weekly / monthly -->
+            <div class="grid gap-3 sm:grid-cols-3">
             <!-- Daily Usage -->
-            <div v-if="subscription.group?.daily_limit_usd" class="space-y-2">
+            <div v-if="subscription.group?.daily_limit_usd" class="space-y-2 rounded-xl bg-gray-50 p-3.5 dark:bg-dark-800/70">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {{ t('userSubscriptions.daily') }}
@@ -138,7 +140,7 @@
             </div>
 
             <!-- Weekly Usage -->
-            <div v-if="subscription.group?.weekly_limit_usd" class="space-y-2">
+            <div v-if="subscription.group?.weekly_limit_usd" class="space-y-2 rounded-xl bg-gray-50 p-3.5 dark:bg-dark-800/70">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {{ t('userSubscriptions.weekly') }}
@@ -179,7 +181,7 @@
             </div>
 
             <!-- Monthly Usage -->
-            <div v-if="subscription.group?.monthly_limit_usd" class="space-y-2">
+            <div v-if="subscription.group?.monthly_limit_usd" class="space-y-2 rounded-xl bg-gray-50 p-3.5 dark:bg-dark-800/70">
               <div class="flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {{ t('userSubscriptions.monthly') }}
@@ -226,7 +228,7 @@
                 !subscription.group?.weekly_limit_usd &&
                 !subscription.group?.monthly_limit_usd
               "
-              class="flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-50 to-emerald-100 py-6 dark:from-emerald-900/20 dark:to-emerald-900/30"
+              class="flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-50 to-emerald-100 py-6 dark:from-emerald-900/20 dark:to-emerald-900/30 sm:col-span-3"
             >
               <div class="flex items-center gap-3">
                 <span class="text-4xl text-emerald-600 dark:text-emerald-400">∞</span>
@@ -239,6 +241,7 @@
                   </p>
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </div>

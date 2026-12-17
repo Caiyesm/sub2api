@@ -1,6 +1,43 @@
 <template>
   <AppLayout>
-    <TablePageLayout>
+    <div class="space-y-4">
+      <!-- Overview band: title + live counts -->
+      <section class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+            {{ t('availableChannels.title') }}
+          </h2>
+          <p class="mt-1 text-sm text-gray-500 dark:text-dark-400">
+            {{ t('availableChannels.description') }}
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-x-8 gap-y-3">
+          <div>
+            <p class="text-2xl font-bold tabular-nums text-gray-900 dark:text-white">{{ channels.length }}</p>
+            <p class="mt-0.5 text-xs text-gray-500 dark:text-dark-400">{{ columnLabels.name }}</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold tabular-nums text-gray-900 dark:text-white">
+              {{ channels.reduce((n, c) => n + c.platforms.length, 0) }}
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500 dark:text-dark-400">{{ columnLabels.platform }}</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold tabular-nums text-gray-900 dark:text-white">
+              {{ channels.reduce((n, c) => n + c.platforms.reduce((m, p) => m + p.groups.length, 0), 0) }}
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500 dark:text-dark-400">{{ columnLabels.groups }}</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold tabular-nums text-primary-600 dark:text-primary-400">
+              {{ channels.reduce((n, c) => n + c.platforms.reduce((m, p) => m + p.supported_models.length, 0), 0) }}
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500 dark:text-dark-400">{{ columnLabels.supportedModels }}</p>
+          </div>
+        </div>
+      </section>
+
+      <TablePageLayout>
       <template #filters>
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
           <div class="flex flex-1 flex-wrap items-center gap-3">
@@ -44,7 +81,8 @@
           :empty-label="t('availableChannels.empty')"
         />
       </template>
-    </TablePageLayout>
+      </TablePageLayout>
+    </div>
   </AppLayout>
 </template>
 

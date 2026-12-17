@@ -17,10 +17,8 @@
             {{ t('redeem.concurrency') }}: {{ user?.concurrency || 0 }} {{ t('redeem.requests') }}
           </p>
         </div>
-      </div>
 
-      <!-- Redeem Form -->
-      <div class="card">
+        <!-- Redeem Form (same hero card) -->
         <div class="p-6">
           <form @submit.prevent="handleRedeem" class="space-y-5">
             <div>
@@ -38,7 +36,7 @@
                   required
                   :placeholder="t('redeem.redeemCodePlaceholder')"
                   :disabled="submitting"
-                  class="input py-3 pl-12 text-lg"
+                  class="input py-4 pl-12 text-xl"
                 />
               </div>
               <p class="input-hint">
@@ -226,16 +224,19 @@
           </div>
 
           <!-- History List -->
-          <div v-else-if="history.length > 0" class="space-y-3">
+          <div
+            v-else-if="history.length > 0"
+            class="relative ml-3 space-y-2 border-l-2 border-gray-100 pl-8 dark:border-dark-700"
+          >
             <div
               v-for="item in history"
               :key="item.id"
-              class="flex items-center justify-between rounded-xl bg-gray-50 p-4 dark:bg-dark-800"
+              class="relative flex items-center justify-between py-2.5"
             >
               <div class="flex items-center gap-4">
                 <div
                   :class="[
-                    'flex h-10 w-10 items-center justify-center rounded-xl',
+                    'absolute -left-[52px] top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full ring-4 ring-white dark:ring-dark-800',
                     isBalanceType(item.type)
                       ? item.value >= 0
                         ? 'bg-emerald-100 dark:bg-emerald-900/30'

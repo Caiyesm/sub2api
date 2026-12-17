@@ -48,7 +48,7 @@
           <td
             v-if="secIdx === 0"
             :rowspan="channel.platforms.length"
-            class="px-4 py-3 text-center align-middle font-medium text-gray-900 dark:text-white"
+            class="px-4 py-4 text-center align-middle text-[15px] font-semibold text-gray-900 dark:text-white"
           >
             {{ channel.name }}
           </td>
@@ -57,14 +57,14 @@
           <td
             v-if="secIdx === 0"
             :rowspan="channel.platforms.length"
-            class="px-4 py-3 align-middle text-xs text-gray-500 dark:text-gray-400"
+            class="px-4 py-4 align-middle text-xs text-gray-500 dark:text-gray-400"
           >
             <template v-if="channel.description">{{ channel.description }}</template>
             <span v-else class="text-gray-400">-</span>
           </td>
 
           <!-- 平台徽章 -->
-          <td class="align-top px-4 py-3">
+          <td class="align-top px-4 py-4">
             <span
               :class="[
                 'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium uppercase',
@@ -77,7 +77,7 @@
           </td>
 
           <!-- 分组：专属分组在前（紫色 shield 行），公开分组在后（灰色 globe 行）。 -->
-          <td class="align-top px-4 py-3">
+          <td class="align-top px-4 py-4">
             <div class="flex flex-col gap-1.5">
               <div
                 v-if="exclusiveGroups(section).length > 0"
@@ -152,7 +152,7 @@
           </td>
 
           <!-- 支持模型 -->
-          <td class="align-top px-4 py-3">
+          <td class="align-top px-4 py-4">
             <div class="flex flex-wrap gap-1">
               <SupportedModelChip
                 v-for="m in section.supported_models"
@@ -184,7 +184,7 @@
         v-else
         v-for="(channel, chIdx) in rows"
         :key="`mobile-${channel.name}-${chIdx}`"
-        class="border-b-2 border-gray-200 px-4 py-4 last:border-b-0 dark:border-dark-600"
+        class="border-b border-gray-100 px-4 py-5 last:border-b-0 dark:border-dark-700"
       >
         <header class="mb-3 min-w-0">
           <h3 class="break-words text-sm font-semibold text-gray-900 dark:text-white">

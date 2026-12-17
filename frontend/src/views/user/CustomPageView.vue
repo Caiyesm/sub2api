@@ -70,7 +70,7 @@
           <!-- Content -->
           <div
             ref="markdownContainer"
-            class="markdown-page-content flex-1 h-full overflow-auto p-6 md:p-10"
+            class="markdown-page-content mx-auto h-full w-full max-w-4xl flex-1 overflow-auto p-6 md:p-10"
             v-html="renderedHtml"
             @scroll="onContentScroll"
           ></div>
