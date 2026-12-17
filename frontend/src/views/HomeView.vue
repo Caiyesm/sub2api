@@ -18,7 +18,12 @@
     data-testid="compact-home"
     class="flex min-h-screen flex-col bg-[#F4F6FA] text-gray-900 dark:bg-dark-950 dark:text-white"
   >
-    <header class="border-b border-gray-200 px-4 py-4 sm:px-6 dark:border-dark-800">
+    <!-- Aero Shards Background: full-page (WebGPU, silent when unsupported) -->
+    <div class="pointer-events-none fixed inset-0" aria-hidden="true">
+      <AeroShards />
+    </div>
+
+    <header class="relative z-10 border-b border-gray-200 px-4 py-4 sm:px-6 dark:border-dark-800">
       <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div class="flex min-w-0 flex-1 items-center gap-3">
           <img
@@ -67,7 +72,7 @@
       </nav>
     </header>
 
-    <main class="flex min-w-0 flex-1 items-center justify-center px-4 py-16 sm:px-6">
+    <main class="relative z-10 flex min-w-0 flex-1 items-center justify-center px-4 py-16 sm:px-6">
       <div class="min-w-0 max-w-2xl text-center">
         <img
           :src="siteLogo || '/logo.svg'"
@@ -85,7 +90,7 @@
       </div>
     </main>
 
-    <footer class="min-w-0 border-t border-gray-200 px-4 py-5 text-center text-sm text-gray-500 [overflow-wrap:anywhere] sm:px-6 dark:border-dark-800 dark:text-dark-400">
+    <footer class="relative z-10 min-w-0 border-t border-gray-200 px-4 py-5 text-center text-sm text-gray-500 [overflow-wrap:anywhere] sm:px-6 dark:border-dark-800 dark:text-dark-400">
       &copy; {{ currentYear }} {{ siteName }}
     </footer>
   </div>
@@ -95,6 +100,11 @@
     v-else
     class="relative flex min-h-screen flex-col overflow-hidden bg-[#F4F6FA] dark:bg-dark-950"
   >
+    <!-- Aero Shards Background: full-page (WebGPU, silent when unsupported) -->
+    <div class="pointer-events-none fixed inset-0" aria-hidden="true">
+      <AeroShards />
+    </div>
+
     <!-- Background Decorations -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div
@@ -204,11 +214,6 @@
       <div class="mx-auto max-w-6xl">
         <!-- Hero Section - Left/Right Layout -->
         <div class="relative mb-12 flex flex-col items-center justify-between gap-12 lg:flex-row lg:gap-16">
-          <!-- Aero Shards Background (WebGPU, silent when unsupported) -->
-          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-            <AeroShards />
-          </div>
-
           <!-- Left: Text Content -->
           <div class="relative z-10 flex-1 text-center lg:text-left">
             <h1

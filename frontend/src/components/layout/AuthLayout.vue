@@ -24,8 +24,8 @@
       ></div>
     </div>
 
-    <!-- Aero Shards Background (WebGPU, silent when unsupported) -->
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <!-- Aero Shards Background: full-page (WebGPU, silent when unsupported) -->
+    <div class="pointer-events-none fixed inset-0" aria-hidden="true">
       <AeroShards />
     </div>
 
