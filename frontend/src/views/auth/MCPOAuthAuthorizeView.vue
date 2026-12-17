@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-screen bg-gray-50 px-4 py-8 dark:bg-dark-950 sm:py-12">
+  <main class="min-h-screen bg-[#F4F6FA] px-4 py-8 dark:bg-dark-950 sm:py-12">
     <section class="card mx-auto max-w-2xl p-5 sm:p-8" aria-labelledby="mcp-consent-title" :aria-busy="loading || submitting">
       <div class="mb-6 flex items-start gap-3">
         <div class="rounded-xl bg-primary-50 p-3 text-primary-600 dark:bg-primary-900/20 dark:text-primary-400"><Icon name="mcp" size="lg" /></div>
@@ -53,7 +53,7 @@
         <p v-if="submitError" role="alert" class="text-sm text-red-600 dark:text-red-400">{{ submitError }}</p>
         <div class="flex justify-end gap-3 border-t border-gray-100 pt-5 dark:border-dark-700">
           <button data-testid="deny" type="button" class="btn btn-secondary" :disabled="submitting" @click="decide(false)">{{ t('mcp.deny') }}</button>
-          <button data-testid="approve" type="submit" class="btn btn-primary" :disabled="submitting">{{ submitting ? t('common.processing') : t('mcp.approve') }}</button>
+          <button data-testid="approve" type="submit" class="btn btn-gradient" :disabled="submitting">{{ submitting ? t('common.processing') : t('mcp.approve') }}</button>
         </div>
       </form>
     </section>

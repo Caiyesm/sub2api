@@ -270,7 +270,7 @@
         <button
           type="submit"
           :disabled="registrationActionDisabled || (turnstileEnabled && !turnstileToken)"
-          class="btn btn-primary w-full"
+          class="btn btn-gradient w-full"
         >
           <svg
             v-if="isLoading"

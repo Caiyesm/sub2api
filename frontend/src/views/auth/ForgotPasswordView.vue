@@ -89,7 +89,7 @@
         <button
           type="submit"
           :disabled="isLoading || (turnstileEnabled && !turnstileToken)"
-          class="btn btn-primary w-full"
+          class="btn btn-gradient w-full"
         >
           <svg
             v-if="isLoading"

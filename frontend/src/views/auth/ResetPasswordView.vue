@@ -60,7 +60,7 @@
         <div class="text-center">
           <router-link
             to="/login"
-            class="btn btn-primary inline-flex items-center gap-2"
+            class="btn btn-gradient inline-flex items-center gap-2"
           >
             <Icon name="login" size="md" />
             {{ t('auth.signIn') }}
@@ -156,7 +156,7 @@
         <button
           type="submit"
           :disabled="isLoading"
-          class="btn btn-primary w-full"
+          class="btn btn-gradient w-full"
         >
           <svg
             v-if="isLoading"
