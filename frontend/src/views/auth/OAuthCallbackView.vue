@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen bg-[#F4F6FA] px-4 py-10 dark:bg-dark-950">
+  <div class="min-h-screen bg-[#F4F6FA] px-4 py-12 dark:bg-dark-950">
     <div class="mx-auto max-w-2xl">
-      <div v-if="isProcessing" class="card p-6 text-center">
+      <div v-if="isProcessing" class="card p-8 text-center">
         <div class="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-primary-500 border-t-transparent"></div>
         <h1 class="mt-4 text-lg font-semibold text-gray-900 dark:text-white">
           {{ t('auth.oauth.callbackTitle') }}
@@ -11,7 +11,7 @@
         </p>
       </div>
 
-      <div v-else-if="needsRegistrationCompletion" class="card p-6">
+      <div v-else-if="needsRegistrationCompletion" class="card p-8">
         <h1 class="text-lg font-semibold text-gray-900 dark:text-white">
           {{ t('auth.oidc.callbackTitle', { providerName }) }}
         </h1>
@@ -19,7 +19,7 @@
           {{ registrationHint }}
         </p>
 
-        <div class="mt-6 space-y-4">
+        <div class="mt-6 space-y-5">
           <div>
             <label class="input-label">{{ t('auth.emailLabel') }}</label>
             <input
@@ -79,7 +79,7 @@
         </div>
       </div>
 
-      <div v-else-if="invalidCallback" class="card p-6 text-center">
+      <div v-else-if="invalidCallback" class="card p-8 text-center">
         <h1 class="text-lg font-semibold text-gray-900 dark:text-white">
           {{ t('auth.oauth.invalidCallbackTitle') }}
         </h1>
@@ -91,7 +91,7 @@
         </button>
       </div>
 
-      <div v-else class="card p-6">
+      <div v-else class="card p-8">
         <h1 class="text-lg font-semibold text-gray-900 dark:text-white">
           {{ t('auth.oauth.callbackTitle') }}
         </h1>
@@ -99,7 +99,7 @@
           {{ t('auth.oauth.callbackHint') }}
         </p>
 
-        <div class="mt-6 space-y-4">
+        <div class="mt-6 space-y-5">
           <div>
             <label class="input-label">{{ t('auth.oauth.code') }}</label>
             <div class="flex gap-2">

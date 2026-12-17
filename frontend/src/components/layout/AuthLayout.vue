@@ -30,28 +30,46 @@
     </div>
 
     <!-- Content Container -->
-    <div class="relative z-10 w-full max-w-md">
-      <!-- Logo/Brand -->
-      <div class="mb-8 text-center">
-        <!-- Custom Logo or Default Logo -->
-        <template v-if="settingsLoaded">
+    <div class="relative z-10 w-full max-w-md md:max-w-4xl">
+      <!-- Card: brand column + form column -->
+      <div
+        class="card-glass grid overflow-hidden rounded-[18px] shadow-card md:grid-cols-[320px_minmax(0,1fr)]"
+      >
+        <!-- Brand Column (mobile: top strip) -->
+        <div
+          class="relative overflow-hidden bg-gradient-to-br from-[#5B5BD6] via-primary-600 to-[#22B8CF] text-white"
+        >
           <div
-            class="mb-4 inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-[18px] bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] shadow-lg shadow-primary-500/30"
+            class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl"
+          ></div>
+          <div
+            class="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-cyan-300/20 blur-2xl"
+          ></div>
+          <div
+            class="relative flex items-center gap-4 p-5 sm:p-6 md:h-full md:flex-col md:items-start md:justify-center md:p-9"
           >
-            <img :src="siteLogo || '/logo.svg'" alt="Logo" class="h-full w-full object-contain" />
+            <template v-if="settingsLoaded">
+              <div
+                class="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/15 shadow-lg ring-1 ring-white/25 backdrop-blur md:mb-6 md:h-16 md:w-16"
+              >
+                <img :src="siteLogo || '/logo.svg'" alt="Logo" class="h-full w-full object-contain" />
+              </div>
+              <div class="min-w-0">
+                <h1 class="truncate text-xl font-bold md:text-3xl">
+                  {{ siteName }}
+                </h1>
+                <p class="mt-1 text-xs text-white/75 md:mt-3 md:text-sm md:leading-relaxed">
+                  {{ siteSubtitle }}
+                </p>
+              </div>
+            </template>
           </div>
-          <h1 class="text-gradient mb-2 text-3xl font-bold">
-            {{ siteName }}
-          </h1>
-          <p class="text-sm text-gray-500 dark:text-dark-400">
-            {{ siteSubtitle }}
-          </p>
-        </template>
-      </div>
+        </div>
 
-      <!-- Card Container -->
-      <div class="card-glass rounded-[18px] p-8 shadow-card">
-        <slot />
+        <!-- Form Column -->
+        <div class="min-w-0 p-6 sm:p-8 md:p-10">
+          <slot />
+        </div>
       </div>
 
       <!-- Footer Links -->

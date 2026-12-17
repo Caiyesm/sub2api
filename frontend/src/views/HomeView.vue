@@ -275,56 +275,31 @@
           </div>
         </div>
 
-        <!-- Feature Tags - Centered -->
-        <div class="mb-12 flex flex-wrap items-center justify-center gap-4 md:gap-6">
-          <div
-            class="inline-flex items-center gap-2.5 rounded-full border border-gray-200/50 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur-sm dark:border-dark-700/50 dark:bg-dark-800/80"
-          >
-            <Icon name="swap" size="sm" class="text-primary-500" />
-            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
-              t('home.tags.subscriptionToApi')
-            }}</span>
-          </div>
-          <div
-            class="inline-flex items-center gap-2.5 rounded-full border border-gray-200/50 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur-sm dark:border-dark-700/50 dark:bg-dark-800/80"
-          >
-            <Icon name="shield" size="sm" class="text-primary-500" />
-            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
-              t('home.tags.stickySession')
-            }}</span>
-          </div>
-          <div
-            class="inline-flex items-center gap-2.5 rounded-full border border-gray-200/50 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur-sm dark:border-dark-700/50 dark:bg-dark-800/80"
-          >
-            <Icon name="chart" size="sm" class="text-primary-500" />
-            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
-              t('home.tags.realtimeBilling')
-            }}</span>
-          </div>
-        </div>
-
         <!-- Features Grid -->
-        <div class="mb-12 grid gap-6 md:grid-cols-3">
+        <div class="mb-12 grid gap-5 md:grid-cols-4">
           <!-- Feature 1: Unified Gateway -->
           <div
-            class="group rounded-card border border-gray-100 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="group relative overflow-hidden rounded-card border border-gray-100 bg-white p-8 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50 md:col-span-2 md:row-span-2"
           >
             <div
-              class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/30 transition-transform group-hover:scale-110"
+              class="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gradient-to-br from-primary-400/15 to-cyan-400/10 blur-2xl"
+            ></div>
+            <div
+              class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/30 transition-transform group-hover:scale-110"
             >
               <Icon name="server" size="lg" class="text-white" />
             </div>
-            <h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 class="mb-2 text-xl font-semibold text-gray-900 dark:text-white">
               {{ t('home.features.unifiedGateway') }}
             </h3>
-            <p class="text-sm leading-relaxed text-gray-600 dark:text-dark-400">
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-dark-400 md:text-base">
               {{ t('home.features.unifiedGatewayDesc') }}
             </p>
           </div>
 
           <!-- Feature 2: Account Pool -->
           <div
-            class="group rounded-card border border-gray-100 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="group rounded-card border border-gray-100 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50 md:col-span-2"
           >
             <div
               class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/30 transition-transform group-hover:scale-110"
@@ -353,7 +328,7 @@
 
           <!-- Feature 3: Billing & Quota -->
           <div
-            class="group rounded-card border border-gray-100 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="group rounded-card border border-gray-100 bg-white p-6 shadow-card transition-all duration-300 hover:shadow-card-hover dark:border-dark-700/50 dark:bg-dark-800/50 md:col-span-2"
           >
             <div
               class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/30 transition-transform group-hover:scale-110"
@@ -379,6 +354,72 @@
               {{ t('home.features.balanceQuotaDesc') }}
             </p>
           </div>
+          <div
+            class="flex items-center gap-3 rounded-card border border-gray-100 bg-white px-5 py-4 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+          >
+            <Icon name="swap" size="sm" class="text-primary-500" />
+            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
+              t('home.tags.subscriptionToApi')
+            }}</span>
+          </div>
+          <div
+            class="flex items-center gap-3 rounded-card border border-gray-100 bg-white px-5 py-4 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+          >
+            <Icon name="shield" size="sm" class="text-primary-500" />
+            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
+              t('home.tags.stickySession')
+            }}</span>
+          </div>
+          <div
+            class="flex items-center gap-3 rounded-card border border-gray-100 bg-white px-5 py-4 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 md:col-span-2"
+          >
+            <Icon name="chart" size="sm" class="text-primary-500" />
+            <span class="text-sm font-medium text-gray-700 dark:text-dark-200">{{
+              t('home.tags.realtimeBilling')
+            }}</span>
+          </div>
+        </div>
+
+        <!-- Steps Band -->
+        <div class="mb-12 rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 sm:p-8">
+          <div class="grid gap-8 md:grid-cols-3 md:gap-6">
+            <div>
+              <div class="mb-3 flex items-center gap-3">
+                <span class="bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] bg-clip-text text-3xl font-bold leading-none text-transparent">01</span>
+                <span class="h-px flex-1 bg-gradient-to-r from-primary-300/70 to-transparent dark:from-primary-500/40"></span>
+              </div>
+              <h3 class="mb-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                {{ t('home.features.unifiedGateway') }}
+              </h3>
+              <p class="text-sm leading-relaxed text-gray-600 dark:text-dark-400 line-clamp-2">
+                {{ t('home.features.unifiedGatewayDesc') }}
+              </p>
+            </div>
+            <div>
+              <div class="mb-3 flex items-center gap-3">
+                <span class="bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] bg-clip-text text-3xl font-bold leading-none text-transparent">02</span>
+                <span class="h-px flex-1 bg-gradient-to-r from-primary-300/70 to-transparent dark:from-primary-500/40"></span>
+              </div>
+              <h3 class="mb-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                {{ t('home.features.multiAccount') }}
+              </h3>
+              <p class="text-sm leading-relaxed text-gray-600 dark:text-dark-400 line-clamp-2">
+                {{ t('home.features.multiAccountDesc') }}
+              </p>
+            </div>
+            <div>
+              <div class="mb-3 flex items-center gap-3">
+                <span class="bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] bg-clip-text text-3xl font-bold leading-none text-transparent">03</span>
+                <span class="h-px flex-1 bg-gradient-to-r from-primary-300/70 to-transparent dark:from-primary-500/40"></span>
+              </div>
+              <h3 class="mb-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                {{ t('home.features.balanceQuota') }}
+              </h3>
+              <p class="text-sm leading-relaxed text-gray-600 dark:text-dark-400 line-clamp-2">
+                {{ t('home.features.balanceQuotaDesc') }}
+              </p>
+            </div>
+          </div>
         </div>
 
         <!-- Supported Providers -->
@@ -391,10 +432,10 @@
           </p>
         </div>
 
-        <div class="mb-16 flex flex-wrap items-center justify-center gap-4">
+        <div class="mb-16 flex snap-x gap-4 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <!-- Claude - Supported -->
           <div
-            class="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="flex shrink-0 snap-start items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
           >
             <div
               class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-400 to-orange-500"
@@ -409,7 +450,7 @@
           </div>
           <!-- GPT - Supported -->
           <div
-            class="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="flex shrink-0 snap-start items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
           >
             <div
               class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-green-500 to-green-600"
@@ -424,7 +465,7 @@
           </div>
           <!-- Gemini - Supported -->
           <div
-            class="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="flex shrink-0 snap-start items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
           >
             <div
               class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-600"
@@ -439,7 +480,7 @@
           </div>
           <!-- Antigravity - Supported -->
           <div
-            class="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+            class="flex shrink-0 snap-start items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
           >
             <div
               class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-rose-500 to-pink-600"
@@ -454,7 +495,7 @@
           </div>
           <!-- More - Coming Soon -->
           <div
-            class="flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 opacity-60 shadow-card dark:border-dark-700/50 dark:bg-dark-800/40"
+            class="flex shrink-0 snap-start items-center gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-3 opacity-60 shadow-card dark:border-dark-700/50 dark:bg-dark-800/40"
           >
             <div
               class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-gray-500 to-gray-600"
@@ -466,6 +507,27 @@
               class="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500 dark:bg-dark-700 dark:text-dark-400"
               >{{ t('home.providers.soon') }}</span
             >
+          </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="relative overflow-hidden rounded-card bg-gradient-to-r from-[#5B5BD6] to-[#22B8CF] p-8 shadow-card sm:p-10">
+          <div class="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <h2 class="text-2xl font-bold text-white">{{ siteName }}</h2>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
+                {{ siteSubtitle }}
+              </p>
+            </div>
+            <router-link
+              :to="isAuthenticated ? dashboardPath : '/login'"
+              class="inline-flex shrink-0 items-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-primary-700 shadow-sm transition hover:bg-primary-50"
+            >
+              {{ isAuthenticated ? t('home.goToDashboard') : t('home.getStarted') }}
+              <Icon name="arrowRight" size="md" class="ml-2" :stroke-width="2" />
+            </router-link>
           </div>
         </div>
       </div>

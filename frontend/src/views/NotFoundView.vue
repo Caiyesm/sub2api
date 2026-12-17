@@ -12,11 +12,13 @@
       ></div>
     </div>
 
-    <div class="relative z-10 w-full max-w-md text-center">
+    <div
+      class="relative z-10 flex w-full max-w-3xl flex-col items-center gap-8 text-center md:flex-row md:gap-14 md:text-left"
+    >
       <!-- 404 Display -->
-      <div class="mb-8">
+      <div class="shrink-0">
         <div class="relative inline-block">
-          <span class="bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] bg-clip-text text-[12rem] font-bold leading-none text-transparent opacity-90"
+          <span class="bg-gradient-to-br from-[#5B5BD6] to-[#22B8CF] bg-clip-text text-[9rem] font-bold leading-none text-transparent opacity-90 md:text-[11rem]"
             >404</span
           >
           <div class="absolute inset-0 flex items-center justify-center">
@@ -41,6 +43,7 @@
         </div>
       </div>
 
+      <div class="min-w-0 flex-1">
       <!-- Text Content -->
       <div class="mb-8">
         <h1 class="mb-3 text-2xl font-bold text-gray-900 dark:text-white">
@@ -52,7 +55,7 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex flex-col justify-center gap-3 sm:flex-row">
+      <div class="flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
         <button @click="goBack" class="btn btn-secondary">
           <Icon name="arrowLeft" size="md" class="mr-2" />
           Go Back
@@ -73,6 +76,7 @@
           Contact support
         </a>
       </p>
+      </div>
     </div>
   </div>
 </template>

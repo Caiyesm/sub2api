@@ -33,30 +33,36 @@
       {{ t('modelPlaza.loadFailed') }}
     </div>
     <template v-else>
-      <!-- 筛选区:平台 → 分组 → 倍率 -->
-      <PlazaFilterBar
-        :platforms="platforms"
-        :groups="groupOptions"
-        :rates="rates"
-        :platform="selectedPlatform"
-        :group-id="selectedGroupId"
-        :rate="selectedRate"
-        :search="searchQuery"
-        @update:platform="selectedPlatform = $event"
-        @update:group-id="selectedGroupId = $event"
-        @update:rate="selectedRate = $event"
-        @update:search="searchQuery = $event"
-      />
+      <div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <!-- 左侧粘性筛选栏:搜索 → 平台 → 分组 → 倍率 -->
+        <aside class="lg:sticky lg:top-24">
+          <PlazaFilterBar
+            :platforms="platforms"
+            :groups="groupOptions"
+            :rates="rates"
+            :platform="selectedPlatform"
+            :group-id="selectedGroupId"
+            :rate="selectedRate"
+            :search="searchQuery"
+            @update:platform="selectedPlatform = $event"
+            @update:group-id="selectedGroupId = $event"
+            @update:rate="selectedRate = $event"
+            @update:search="searchQuery = $event"
+          />
+        </aside>
 
-      <!-- 分组分节的模型清单(默认按生效倍率升序) -->
-      <div v-if="filteredGroups.length > 0" class="space-y-5">
-        <PlazaGroupSection v-for="g in filteredGroups" :key="g.id" :group="g" />
-      </div>
-      <div
-        v-else
-        class="rounded-card border border-dashed border-gray-300 px-5 py-12 text-center text-sm text-gray-500 dark:border-dark-600 dark:text-dark-400"
-      >
-        {{ searchActive ? t('modelPlaza.noSearchResult') : t('modelPlaza.empty') }}
+        <!-- 右侧分组卡片流(默认按生效倍率升序) -->
+        <div class="min-w-0">
+          <div v-if="filteredGroups.length > 0" class="space-y-5">
+            <PlazaGroupSection v-for="g in filteredGroups" :key="g.id" :group="g" />
+          </div>
+          <div
+            v-else
+            class="rounded-card border border-dashed border-gray-300 px-5 py-12 text-center text-sm text-gray-500 dark:border-dark-600 dark:text-dark-400"
+          >
+            {{ searchActive ? t('modelPlaza.noSearchResult') : t('modelPlaza.empty') }}
+          </div>
+        </div>
       </div>
     </template>
   </div>

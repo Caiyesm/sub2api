@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-[#F4F6FA] text-gray-900 dark:bg-dark-950 dark:text-white">
     <header class="border-b border-gray-200 bg-white/95 dark:border-dark-800 dark:bg-dark-900/95">
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <RouterLink to="/home" class="flex min-w-0 items-center gap-3">
           <template v-if="settings">
             <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-dark-800 dark:ring-dark-700">
@@ -25,14 +25,14 @@
       </div>
     </header>
 
-    <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:py-10">
-      <div v-if="loading" class="flex min-h-[320px] items-center justify-center">
+    <main class="mx-auto grid max-w-6xl items-start gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:py-12">
+      <div v-if="loading" class="flex min-h-[320px] items-center justify-center lg:col-span-2">
         <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-primary-600"></div>
       </div>
 
       <section
         v-else-if="loadError"
-        class="rounded-card border border-red-200 bg-red-50 p-6 text-red-700 shadow-card dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200"
+        class="rounded-card border border-red-200 bg-red-50 p-6 text-red-700 shadow-card dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200 lg:col-span-2"
       >
         <h1 class="text-lg font-semibold">{{ t('legal.loadFailed') }}</h1>
         <p class="mt-2 text-sm">{{ t('legal.retryLater') }}</p>
@@ -40,7 +40,7 @@
 
       <section
         v-else-if="!currentDocument"
-        class="rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50"
+        class="rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 lg:col-span-2"
       >
         <div class="flex items-start gap-3">
           <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600 dark:bg-dark-800 dark:text-dark-300">
@@ -55,23 +55,28 @@
         </div>
       </section>
 
-      <article v-else class="rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 sm:p-10">
-        <div class="mb-8 border-b border-gray-200 pb-6 dark:border-dark-700">
-          <div class="flex items-start gap-4">
-            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
-              <Icon :name="documentIcon" size="md" />
-            </span>
-            <div class="min-w-0">
-              <p class="text-sm font-medium text-primary-700 dark:text-primary-300">{{ documentTypeLabel }}</p>
-              <h1 class="mt-2 break-words text-2xl font-bold tracking-normal text-gray-950 dark:text-white sm:text-3xl">
-                {{ currentDocument.title }}
-              </h1>
-              <p v-if="updatedAt" class="mt-3 text-sm text-gray-500 dark:text-dark-400">
-                {{ t('legal.updatedAt', { date: updatedAt }) }}
-              </p>
-            </div>
-          </div>
-        </div>
+      <template v-else>
+        <!-- Left sticky title rail -->
+        <aside
+          class="rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 lg:sticky lg:top-8"
+        >
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
+            <Icon :name="documentIcon" size="md" />
+          </span>
+          <p class="mt-5 text-sm font-medium text-primary-700 dark:text-primary-300">{{ documentTypeLabel }}</p>
+          <h1 class="mt-2 break-words text-2xl font-bold tracking-normal text-gray-950 dark:text-white">
+            {{ currentDocument.title }}
+          </h1>
+          <p
+            v-if="updatedAt"
+            class="mt-4 border-t border-gray-100 pt-4 text-sm text-gray-500 dark:border-dark-700 dark:text-dark-400"
+          >
+            {{ t('legal.updatedAt', { date: updatedAt }) }}
+          </p>
+        </aside>
+
+        <!-- Right body column -->
+        <article class="min-w-0 rounded-card border border-gray-100 bg-white p-6 shadow-card dark:border-dark-700/50 dark:bg-dark-800/50 sm:p-10">
 
         <div
           v-if="hasContent"
@@ -83,8 +88,9 @@
           class="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-14 text-center text-sm text-gray-500 dark:border-dark-700 dark:bg-dark-900 dark:text-dark-400"
         >
           {{ t('legal.empty') }}
-        </div>
-      </article>
+          </div>
+        </article>
+      </template>
     </main>
   </div>
 </template>
