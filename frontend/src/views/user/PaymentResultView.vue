@@ -1,13 +1,15 @@
 <template>
   <div class="flex min-h-screen items-center justify-center bg-[#F4F6FA] px-4 dark:bg-dark-900">
-    <div class="w-full max-w-md space-y-6">
+    <div class="w-full max-w-md">
       <!-- Loading -->
       <div v-if="loading" class="flex items-center justify-center py-20">
         <div class="h-8 w-8 animate-spin rounded-full border-4 border-primary-500 border-t-transparent"></div>
       </div>
       <template v-else>
-        <!-- Status Icon -->
-        <div class="text-center">
+        <!-- Receipt card: status band + order details + actions -->
+        <div class="overflow-hidden rounded-card bg-white shadow-card dark:bg-dark-800">
+        <!-- Status band -->
+        <div class="px-6 pb-6 pt-8 text-center" :class="isSuccess ? 'bg-green-50 dark:bg-green-900/10' : isPending ? 'bg-yellow-50 dark:bg-yellow-900/10' : 'bg-red-50 dark:bg-red-900/10'">
           <div v-if="isSuccess"
             class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
             <svg class="h-10 w-10 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -33,7 +35,7 @@
           </p>
         </div>
         <!-- Order Info -->
-        <div v-if="order" class="rounded-card bg-white p-5 shadow-card dark:bg-dark-800">
+        <div v-if="order" class="border-t border-dashed border-gray-200 px-6 py-5 dark:border-dark-700">
           <div class="space-y-3 text-sm">
             <div v-if="hasOrderId(order)" class="flex justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{ t('payment.orders.orderId') }}</span>
@@ -51,9 +53,9 @@
               <span class="text-gray-500 dark:text-gray-400">{{ t('payment.orders.fee') }} ({{ order.fee_rate }}%)</span>
               <span class="font-medium text-gray-900 dark:text-white">{{ formatGatewayAmount(feeAmount) }}</span>
             </div>
-            <div v-if="hasAmountFields(order)" class="flex justify-between">
-              <span class="text-gray-500 dark:text-gray-400">{{ t('payment.orders.payAmount') }}</span>
-              <span class="font-bold text-primary-600 dark:text-primary-400">{{ formatGatewayAmount(order.pay_amount) }}</span>
+            <div v-if="hasAmountFields(order)" class="flex items-center justify-between border-t border-gray-100 pt-3 dark:border-dark-700">
+              <span class="font-medium text-gray-700 dark:text-gray-300">{{ t('payment.orders.payAmount') }}</span>
+              <span class="text-lg font-bold text-primary-600 dark:text-primary-400">{{ formatGatewayAmount(order.pay_amount) }}</span>
             </div>
             <div v-if="hasAmountFields(order) && orderBonusAmount(order) > 0" class="flex justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{ t('payment.orders.bonusAmount') }}</span>
@@ -74,7 +76,7 @@
           </div>
         </div>
         <!-- EasyPay return info (when no order loaded) -->
-        <div v-else-if="returnInfo" class="rounded-card bg-white p-5 shadow-card dark:bg-dark-800">
+        <div v-else-if="returnInfo" class="border-t border-dashed border-gray-200 px-6 py-5 dark:border-dark-700">
           <div class="space-y-3 text-sm">
             <div v-if="returnInfo.outTradeNo" class="flex justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{ t('payment.orders.orderId') }}</span>
@@ -91,9 +93,10 @@
           </div>
         </div>
         <!-- Actions -->
-        <div class="flex gap-3">
+        <div class="flex gap-3 px-6 pb-6">
           <button class="btn btn-secondary flex-1" @click="router.push('/purchase')">{{ t('payment.result.backToRecharge') }}</button>
           <button class="btn btn-gradient flex-1" @click="router.push('/orders')">{{ t('payment.result.viewOrders') }}</button>
+        </div>
         </div>
       </template>
     </div>

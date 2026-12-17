@@ -5,18 +5,24 @@
         <div class="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
       </div>
 
-      <div v-else-if="errorMessage" class="card p-8 text-center">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
-          <Icon name="exclamationCircle" size="xl" class="text-red-500" />
+      <div v-else-if="errorMessage" class="card overflow-hidden text-center">
+        <div class="flex items-center justify-center bg-red-50 px-6 py-5 dark:bg-red-900/10">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
+            <Icon name="exclamationCircle" size="xl" class="text-red-500" />
+          </div>
         </div>
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('payment.airwallexLoadFailed') }}</h3>
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ errorMessage }}</p>
-        <button class="btn btn-gradient mt-6" @click="router.push('/purchase')">{{ t('payment.result.backToRecharge') }}</button>
+        <div class="px-6 pb-6 pt-4">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('payment.airwallexLoadFailed') }}</h3>
+          <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ errorMessage }}</p>
+          <button class="btn btn-gradient mt-6" @click="router.push('/purchase')">{{ t('payment.result.backToRecharge') }}</button>
+        </div>
       </div>
 
-      <div v-else class="card p-6">
-        <div class="flex flex-col items-center space-y-4 py-4">
-          <div class="h-10 w-10 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+      <div v-else class="card overflow-hidden">
+        <div class="flex items-center justify-center bg-emerald-500/10 px-6 py-5 dark:bg-emerald-500/5">
+          <div class="h-8 w-8 animate-spin rounded-full border-4 border-emerald-500 border-t-transparent"></div>
+        </div>
+        <div class="px-6 py-5 text-center">
           <p class="text-sm text-gray-500 dark:text-gray-400">{{ t('payment.qr.payInNewWindowHint') }}</p>
         </div>
       </div>

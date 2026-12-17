@@ -1,33 +1,43 @@
 <template>
   <AppLayout>
-    <div class="mx-auto flex max-w-md flex-col items-center space-y-6 py-8">
-      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">
-        {{ qrUrl ? scanTitle : t('payment.qr.payInNewWindow') }}
-      </h2>
-      <div v-if="qrUrl" class="rounded-2xl bg-white p-6 shadow-lg dark:bg-dark-800">
-        <canvas ref="qrCanvas" class="mx-auto"></canvas>
+    <div class="mx-auto max-w-md py-8">
+      <div class="overflow-hidden rounded-card bg-white shadow-card dark:bg-dark-800">
+        <!-- Header band: title + countdown -->
+        <div class="bg-gradient-primary px-6 py-5 text-center">
+          <h2 class="text-lg font-semibold text-white">
+            {{ qrUrl ? scanTitle : t('payment.qr.payInNewWindow') }}
+          </h2>
+          <div v-if="!expired" class="mt-1.5 flex items-baseline justify-center gap-2">
+            <span class="text-xs text-white/75">{{ qrUrl ? t('payment.qr.expiresIn') : t('payment.qr.payInNewWindowHint') }}</span>
+            <span class="text-lg font-bold tabular-nums text-white">{{ countdownDisplay }}</span>
+          </div>
+        </div>
+        <!-- Body: QR code + status + actions -->
+        <div class="flex flex-col items-center space-y-5 px-6 py-6">
+          <div v-if="qrUrl" class="rounded-2xl bg-white p-6 shadow-lg dark:bg-dark-800">
+            <canvas ref="qrCanvas" class="mx-auto"></canvas>
+          </div>
+          <!-- Scan prompt for QR code -->
+          <p v-if="qrUrl && !expired && scanHint" class="text-center text-sm text-gray-500 dark:text-gray-400">
+            {{ scanHint }}
+          </p>
+          <div v-if="expired" class="text-center">
+            <p class="text-lg font-medium text-red-500">{{ t('payment.qr.expired') }}</p>
+            <button class="btn btn-gradient mt-4" @click="router.push('/purchase')">{{ t('payment.result.backToRecharge') }}</button>
+          </div>
+          <div v-else class="text-center">
+            <p class="text-sm text-gray-400 dark:text-gray-500">{{ t('payment.qr.waitingPayment') }}</p>
+          </div>
+          <a v-if="payUrl && !qrUrl && !expired" :href="payUrl" target="_blank" rel="noopener noreferrer"
+            class="btn btn-gradient w-full py-3">
+            {{ t('payment.qr.openPayWindow') }}
+          </a>
+          <!-- Cancel button -->
+          <button v-if="!expired && orderId" class="btn btn-secondary w-full" :disabled="cancelling" @click="handleCancel">
+            {{ cancelling ? t('common.processing') : t('payment.qr.cancelOrder') }}
+          </button>
+        </div>
       </div>
-      <!-- Scan prompt for QR code -->
-      <p v-if="qrUrl && !expired && scanHint" class="text-center text-sm text-gray-500 dark:text-gray-400">
-        {{ scanHint }}
-      </p>
-      <div v-if="expired" class="text-center">
-        <p class="text-lg font-medium text-red-500">{{ t('payment.qr.expired') }}</p>
-        <button class="btn btn-gradient mt-4" @click="router.push('/purchase')">{{ t('payment.result.backToRecharge') }}</button>
-      </div>
-      <div v-else class="text-center">
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ qrUrl ? t('payment.qr.expiresIn') : t('payment.qr.payInNewWindowHint') }}</p>
-        <p class="mt-1 text-2xl font-bold tabular-nums text-gray-900 dark:text-white">{{ countdownDisplay }}</p>
-        <p class="mt-2 text-sm text-gray-400 dark:text-gray-500">{{ t('payment.qr.waitingPayment') }}</p>
-      </div>
-      <a v-if="payUrl && !qrUrl && !expired" :href="payUrl" target="_blank" rel="noopener noreferrer"
-        class="btn btn-gradient w-full py-3">
-        {{ t('payment.qr.openPayWindow') }}
-      </a>
-      <!-- Cancel button -->
-      <button v-if="!expired && orderId" class="btn btn-secondary w-full" :disabled="cancelling" @click="handleCancel">
-        {{ cancelling ? t('common.processing') : t('payment.qr.cancelOrder') }}
-      </button>
     </div>
   </AppLayout>
 </template>

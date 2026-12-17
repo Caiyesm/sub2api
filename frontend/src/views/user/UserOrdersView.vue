@@ -1,11 +1,51 @@
 <template>
   <AppLayout>
     <div class="space-y-4">
-      <!-- Filters -->
+      <!-- Stats strip (doubles as status filter) + toolbar -->
       <div class="card p-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <Select v-model="currentFilter" :options="statusFilters" class="w-36" @change="handlePageChange(1)" />
-          <div class="flex flex-1 items-center justify-end gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+            :class="currentFilter === '' ? 'bg-gray-900 text-white shadow dark:bg-white dark:text-gray-900' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 dark:bg-dark-700/60 dark:text-gray-300 dark:hover:bg-dark-700'"
+            @click="currentFilter = ''; handlePageChange(1)"
+          >
+            <span>{{ t('common.all') }}</span>
+            <span class="tabular-nums opacity-60">{{ pagination.total }}</span>
+          </button>
+          <button
+            class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+            :class="currentFilter === 'PENDING' ? 'bg-gray-900 text-white shadow dark:bg-white dark:text-gray-900' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 dark:bg-dark-700/60 dark:text-gray-300 dark:hover:bg-dark-700'"
+            @click="currentFilter = 'PENDING'; handlePageChange(1)"
+          >
+            <span>{{ t('payment.status.pending') }}</span>
+            <span class="tabular-nums opacity-60">{{ orders.filter((o) => o.status === 'PENDING').length }}</span>
+          </button>
+          <button
+            class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+            :class="currentFilter === 'COMPLETED' ? 'bg-gray-900 text-white shadow dark:bg-white dark:text-gray-900' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 dark:bg-dark-700/60 dark:text-gray-300 dark:hover:bg-dark-700'"
+            @click="currentFilter = 'COMPLETED'; handlePageChange(1)"
+          >
+            <span>{{ t('payment.status.completed') }}</span>
+            <span class="tabular-nums opacity-60">{{ orders.filter((o) => o.status === 'COMPLETED').length }}</span>
+          </button>
+          <button
+            class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+            :class="currentFilter === 'FAILED' ? 'bg-gray-900 text-white shadow dark:bg-white dark:text-gray-900' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 dark:bg-dark-700/60 dark:text-gray-300 dark:hover:bg-dark-700'"
+            @click="currentFilter = 'FAILED'; handlePageChange(1)"
+          >
+            <span>{{ t('payment.status.failed') }}</span>
+            <span class="tabular-nums opacity-60">{{ orders.filter((o) => o.status === 'FAILED').length }}</span>
+          </button>
+          <button
+            class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all"
+            :class="currentFilter === 'REFUNDED' ? 'bg-gray-900 text-white shadow dark:bg-white dark:text-gray-900' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 dark:bg-dark-700/60 dark:text-gray-300 dark:hover:bg-dark-700'"
+            @click="currentFilter = 'REFUNDED'; handlePageChange(1)"
+          >
+            <span>{{ t('payment.status.refunded') }}</span>
+            <span class="tabular-nums opacity-60">{{ orders.filter((o) => o.status === 'REFUNDED').length }}</span>
+          </button>
+          <div class="ml-auto flex items-center gap-2">
+            <Select v-model="currentFilter" :options="statusFilters" class="w-36" @change="handlePageChange(1)" />
             <button @click="fetchOrders" :disabled="loading" class="btn btn-secondary" :title="t('common.refresh')">
               <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
             </button>
