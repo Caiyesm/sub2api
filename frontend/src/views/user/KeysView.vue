@@ -3,6 +3,35 @@
     <TablePageLayout>
       <template #filters>
         <div class="flex flex-col gap-3">
+          <!-- Stat band -->
+          <div class="card flex flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3.5">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-100 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400">
+                <Icon name="key" size="md" :stroke-width="2" />
+              </span>
+              <span>
+                <span class="block text-base font-bold leading-tight text-gray-900 dark:text-white">{{ pagination.total }}</span>
+                <span class="block text-xs text-gray-500 dark:text-gray-400">{{ t('dashboard.apiKeys') }}</span>
+              </span>
+            </div>
+            <div class="hidden h-9 w-px bg-gray-100 dark:bg-dark-700 sm:block"></div>
+            <div>
+              <span class="block text-base font-bold leading-tight text-gray-900 dark:text-white">${{ Object.values(usageStats).reduce((sum, s) => sum + (s?.today_actual_cost || 0), 0).toFixed(4) }}</span>
+              <span class="block text-xs text-gray-500 dark:text-gray-400">{{ t('keys.today') }}</span>
+            </div>
+            <div class="hidden h-9 w-px bg-gray-100 dark:bg-dark-700 sm:block"></div>
+            <div>
+              <span class="block text-base font-bold leading-tight text-gray-900 dark:text-white">${{ Object.values(usageStats).reduce((sum, s) => sum + (s?.total_actual_cost || 0), 0).toFixed(4) }}</span>
+              <span class="block text-xs text-gray-500 dark:text-gray-400">{{ t('keys.total') }}</span>
+            </div>
+            <div class="ml-auto">
+              <EndpointPopover
+                v-if="publicSettings?.api_base_url || (publicSettings?.custom_endpoints?.length ?? 0) > 0"
+                :api-base-url="publicSettings?.api_base_url || ''"
+                :custom-endpoints="publicSettings?.custom_endpoints || []"
+              />
+            </div>
+          </div>
           <div class="flex flex-wrap items-center gap-3">
             <SearchInput
               v-model="filterSearch"
@@ -23,11 +52,6 @@
               @update:model-value="onStatusFilterChange"
             />
           </div>
-          <EndpointPopover
-            v-if="publicSettings?.api_base_url || (publicSettings?.custom_endpoints?.length ?? 0) > 0"
-            :api-base-url="publicSettings?.api_base_url || ''"
-            :custom-endpoints="publicSettings?.custom_endpoints || []"
-          />
           <div v-if="selectedIds.length" class="flex flex-wrap items-center gap-3 text-sm">
             <span class="text-gray-600 dark:text-gray-300">
               {{ t('keys.bulkEdit.selectedCount', { count: selectedIds.length }) }}
@@ -483,7 +507,9 @@
       width="normal"
       @close="closeModals"
     >
-      <form id="key-form" @submit.prevent="handleSubmit" class="space-y-5">
+      <form id="key-form" @submit.prevent="handleSubmit" class="space-y-4">
+        <!-- Segment 1: basic settings -->
+        <div class="space-y-4 rounded-card border border-gray-200 bg-white p-5 shadow-sm dark:border-dark-600 dark:bg-dark-800">
         <div>
           <label class="input-label">{{ t('keys.nameLabel') }}</label>
           <input
@@ -544,7 +570,8 @@
           </p>
         </fieldset>
 
-        <div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div :class="{ 'sm:col-span-2': !showEditModal }">
           <label class="input-label" for="key-form-group">{{ t('keys.groupLabel') }}</label>
           <Select
             :key="showEditModal ? 'edit' : createProvider"
@@ -591,6 +618,16 @@
           </Select>
         </div>
 
+        <div v-if="showEditModal">
+          <label class="input-label">{{ t('keys.statusLabel') }}</label>
+          <Select
+            v-model="formData.status"
+            :options="statusOptions"
+            :placeholder="t('keys.selectStatus')"
+          />
+        </div>
+        </div>
+
         <!-- Custom Key Section (only for create) -->
         <div v-if="!showEditModal" class="space-y-3">
           <div class="flex items-center justify-between">
@@ -624,17 +661,12 @@
           </div>
         </div>
 
-        <div v-if="showEditModal">
-          <label class="input-label">{{ t('keys.statusLabel') }}</label>
-          <Select
-            v-model="formData.status"
-            :options="statusOptions"
-            :placeholder="t('keys.selectStatus')"
-          />
         </div>
 
+        <!-- Segment 2: limits -->
+        <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
         <!-- IP Restriction Section -->
-        <div class="space-y-3">
+        <div class="space-y-3 rounded-card border border-gray-200 bg-gray-50/50 p-4 dark:border-dark-600 dark:bg-dark-800/40">
           <div class="flex items-center justify-between">
             <label class="input-label mb-0">{{ t('keys.ipRestriction') }}</label>
             <button
@@ -680,7 +712,7 @@
         </div>
 
         <!-- Quota Limit Section -->
-        <div class="space-y-3">
+        <div class="space-y-3 rounded-card border border-gray-200 bg-gray-50/50 p-4 dark:border-dark-600 dark:bg-dark-800/40">
           <label class="input-label">{{ t('keys.quotaLimit') }}</label>
           <!-- Switch commented out - always show input, 0 = unlimited
           <div class="flex items-center justify-between">
@@ -746,7 +778,7 @@
         </div>
 
         <!-- Rate Limit Section -->
-        <div class="space-y-3">
+        <div class="space-y-3 rounded-card border border-gray-200 bg-gray-50/50 p-4 dark:border-dark-600 dark:bg-dark-800/40">
           <div class="flex items-center justify-between">
             <label class="input-label mb-0">{{ t('keys.rateLimitSection') }}</label>
             <button
@@ -920,7 +952,7 @@
         </div>
 
         <!-- Expiration Section -->
-        <div class="space-y-3">
+        <div class="space-y-3 rounded-card border border-gray-200 bg-gray-50/50 p-4 dark:border-dark-600 dark:bg-dark-800/40">
           <div class="flex items-center justify-between">
             <label class="input-label mb-0">{{ t('keys.expiration') }}</label>
             <button
@@ -990,6 +1022,7 @@
               </span>
             </div>
           </div>
+        </div>
         </div>
       </form>
       <template #footer>
