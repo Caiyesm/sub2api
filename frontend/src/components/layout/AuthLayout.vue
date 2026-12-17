@@ -48,7 +48,7 @@
           <div
             class="relative flex items-center gap-4 p-5 sm:p-6 md:h-full md:flex-col md:items-start md:justify-center md:p-9"
           >
-            <template v-if="settingsLoaded">
+            <template>
               <div
                 class="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/15 shadow-lg ring-1 ring-white/25 backdrop-blur md:mb-6 md:h-16 md:w-16"
               >
