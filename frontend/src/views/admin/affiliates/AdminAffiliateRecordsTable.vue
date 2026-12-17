@@ -15,7 +15,7 @@
           <button
             v-if="props.type === 'transfers'"
             type="button"
-            class="btn btn-primary ml-auto"
+            class="btn btn-gradient ml-auto"
             data-test="affiliate-withdraw-open"
             @click="withdrawDialog = true"
           >

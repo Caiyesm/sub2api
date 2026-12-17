@@ -79,7 +79,7 @@
             <button @click="showExportDataDialog = true" class="btn btn-secondary">
               {{ selectedCount > 0 ? t('admin.proxies.dataExportSelected') : t('admin.proxies.dataExport') }}
             </button>
-            <button @click="showCreateModal = true" class="btn btn-primary">
+            <button @click="showCreateModal = true" class="btn btn-gradient">
               <Icon name="plus" size="md" class="mr-2" />
               {{ t('admin.proxies.createProxy') }}
             </button>
@@ -510,7 +510,7 @@
               :key="d"
               type="button"
               class="btn btn-sm"
-              :class="createForm.expires_at === addDaysToBase('', d) ? 'btn-primary' : 'btn-secondary'"
+              :class="createForm.expires_at === addDaysToBase('', d) ? 'btn-gradient' : 'btn-secondary'"
               @click="createExpiresDays = d"
             >
               {{ t('admin.proxies.nDays', { days: d }) }}
@@ -609,7 +609,7 @@
             type="submit"
             form="create-proxy-form"
             :disabled="submitting"
-            class="btn btn-primary"
+            class="btn btn-gradient"
           >
             <svg
               v-if="submitting"
@@ -638,7 +638,7 @@
             @click="handleBatchCreate"
             type="button"
             :disabled="submitting || batchParseResult.valid === 0"
-            class="btn btn-primary"
+            class="btn btn-gradient"
           >
             <svg
               v-if="submitting"
@@ -743,7 +743,7 @@
               :key="d"
               type="button"
               class="btn btn-sm"
-              :class="editForm.expires_at === addDaysToBase(editBaseDate, d) ? 'btn-primary' : 'btn-secondary'"
+              :class="editForm.expires_at === addDaysToBase(editBaseDate, d) ? 'btn-gradient' : 'btn-secondary'"
               @click="editExpiresDays = d"
             >
               {{ t('admin.proxies.nDays', { days: d }) }}
@@ -783,7 +783,7 @@
             type="submit"
             form="edit-proxy-form"
             :disabled="submitting"
-            class="btn btn-primary"
+            class="btn btn-gradient"
           >
             <svg
               v-if="submitting"

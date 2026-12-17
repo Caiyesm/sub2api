@@ -146,7 +146,7 @@
                     <button
                       type="button"
                       @click="copyNewKey"
-                      class="btn btn-primary btn-sm flex-shrink-0"
+                      class="btn btn-gradient btn-sm flex-shrink-0"
                     >
                       {{ t("admin.settings.adminApiKey.copyKey") }}
                     </button>
@@ -231,7 +231,7 @@
                     type="button"
                     @click="saveOverloadCooldownSettings"
                     :disabled="overloadCooldownSaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="overloadCooldownSaving"
@@ -338,7 +338,7 @@
                     type="button"
                     @click="saveRateLimit429CooldownSettings"
                     :disabled="rateLimit429CooldownSaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="rateLimit429CooldownSaving"
@@ -518,7 +518,7 @@
                     type="button"
                     @click="saveStreamTimeoutSettings"
                     :disabled="streamTimeoutSaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="streamTimeoutSaving"
@@ -720,7 +720,7 @@
                     type="button"
                     @click="saveRectifierSettings"
                     :disabled="rectifierSaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="rectifierSaving"
@@ -999,7 +999,7 @@
                     type="button"
                     @click="saveBetaPolicySettings"
                     :disabled="betaPolicySaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="betaPolicySaving"
@@ -1963,7 +1963,7 @@
                     data-testid="panel-rate-limit-save"
                     @click="savePanelRateLimitSettings"
                     :disabled="panelRateLimitSaving"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                   >
                     <svg
                       v-if="panelRateLimitSaving"
@@ -4773,7 +4773,7 @@
                 >
                   <button
                     type="button"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                     :disabled="upstreamBillingProbeSaving"
                     data-testid="upstream-billing-probe-save"
                     @click="saveUpstreamBillingProbeSettings"
@@ -4861,7 +4861,7 @@
                 <div class="flex justify-end border-t border-gray-100 pt-4 dark:border-dark-700">
                   <button
                     type="button"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                     :disabled="ollamaCloudUsageSaving"
                     data-testid="ollama-cloud-usage-global-save"
                     @click="saveOllamaCloudUsageSettings"
@@ -4945,7 +4945,7 @@
                 <div class="flex justify-end border-t border-gray-100 pt-4 dark:border-dark-700">
                   <button
                     type="button"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                     :disabled="opencodeGoUsageSaving"
                     data-testid="opencode-go-usage-global-save"
                     @click="saveOpenCodeGoUsageSettings"
@@ -6241,7 +6241,7 @@
             @click.self="wsTestDialogOpen = false"
           >
             <div
-              class="mx-4 w-full max-w-lg rounded-xl bg-white p-6 shadow-xl dark:bg-dark-800"
+              class="mx-4 w-full max-w-lg rounded-card bg-white p-6 shadow-xl dark:bg-dark-800"
             >
               <h3
                 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white"
@@ -6260,7 +6260,7 @@
                 />
                 <button
                   type="button"
-                  class="btn btn-primary btn-sm"
+                  class="btn btn-gradient btn-sm"
                   :disabled="wsTestLoading"
                   @click="testWebSearchProvider()"
                 >
@@ -7023,7 +7023,7 @@
                   </div>
                   <button
                     type="button"
-                    class="btn btn-primary btn-sm inline-flex items-center gap-1.5"
+                    class="btn btn-gradient btn-sm inline-flex items-center gap-1.5"
                     @click="addLoginAgreementDocument"
                   >
                     <Icon name="plus" size="sm" />
@@ -7584,7 +7584,7 @@
                   </div>
                   <button
                     type="button"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-gradient btn-sm"
                     @click="openAffiliateModal(null)"
                   >
                     + {{ t('admin.settings.features.affiliate.customUsers.addButton') }}
@@ -7713,7 +7713,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           @click.self="closeAffiliateModal"
         >
-          <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-dark-900">
+          <div class="w-full max-w-md rounded-card bg-white p-6 shadow-xl dark:bg-dark-900">
             <h3 class="mb-4 text-lg font-semibold">
               {{ affiliateModal.mode === 'add' ? t('admin.settings.features.affiliate.modal.addTitle') : t('admin.settings.features.affiliate.modal.editTitle') }}
             </h3>
@@ -7821,7 +7821,7 @@
                 </button>
                 <button
                   type="button"
-                  class="btn btn-primary"
+                  class="btn btn-gradient"
                   :disabled="affiliateModal.saving || !affiliateModalCanSubmit"
                   @click="submitAffiliateModal"
                 >
@@ -7838,7 +7838,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           @click.self="affiliateBatchModal.open = false"
         >
-          <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl dark:bg-dark-900">
+          <div class="w-full max-w-md rounded-card bg-white p-6 shadow-xl dark:bg-dark-900">
             <h3 class="mb-4 text-lg font-semibold">
               {{ t('admin.settings.features.affiliate.batchModal.title', { count: affiliateState.selected.length }) }}
             </h3>
@@ -7866,7 +7866,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-primary"
+                class="btn btn-gradient"
                 :disabled="affiliateBatchModal.saving"
                 @click="submitAffiliateBatchModal"
               >
@@ -8870,7 +8870,7 @@
           <button
             type="submit"
             :disabled="saving || loadFailed"
-            class="btn btn-primary"
+            class="btn btn-gradient"
           >
             <svg
               v-if="saving"
@@ -13355,7 +13355,7 @@ watch(
   height: 2px;
   border-radius: 9999px;
   content: "";
-  background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+  background: linear-gradient(90deg, #5b5bd6, #22b8cf);
 }
 
 .settings-tab-icon {

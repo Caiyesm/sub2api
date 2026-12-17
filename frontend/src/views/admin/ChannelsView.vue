@@ -39,7 +39,7 @@
             >
               <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
             </button>
-            <button @click="openCreateDialog" class="btn btn-primary">
+            <button @click="openCreateDialog" class="btn btn-gradient">
               <Icon name="plus" size="md" class="mr-2" />
               {{ t('admin.channels.createChannel', 'Create Channel') }}
             </button>
@@ -637,7 +637,7 @@
             type="submit"
             form="channel-form"
             :disabled="submitting"
-            class="btn btn-primary"
+            class="btn btn-gradient"
           >
             {{ submitting
               ? t('common.submitting', 'Submitting...')

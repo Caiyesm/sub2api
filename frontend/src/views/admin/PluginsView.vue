@@ -33,7 +33,7 @@
           />
           <button
             type="button"
-            class="btn btn-primary"
+            class="btn btn-gradient"
             :disabled="uploading"
             @click="fileInput?.click()"
           >
@@ -260,7 +260,7 @@
             <button
               v-else
               type="button"
-              class="btn btn-primary btn-sm"
+              class="btn btn-gradient btn-sm"
               :disabled="
                 busyID === plugin.id ||
                 plugin.state === 'starting' ||

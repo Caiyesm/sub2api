@@ -30,7 +30,7 @@
             >
               <Icon name="refresh" size="md" :class="loading ? 'animate-spin' : ''" />
             </button>
-            <button @click="showCreateDialog = true" class="btn btn-primary">
+            <button @click="showCreateDialog = true" class="btn btn-gradient">
               <Icon name="plus" size="md" class="mr-1" />
               {{ t('admin.promo.createCode') }}
             </button>
@@ -228,7 +228,7 @@
           <button type="button" @click="showCreateDialog = false" class="btn btn-secondary">
             {{ t('common.cancel') }}
           </button>
-          <button type="submit" form="create-promo-form" :disabled="creating" class="btn btn-primary">
+          <button type="submit" form="create-promo-form" :disabled="creating" class="btn btn-gradient">
             {{ creating ? t('common.creating') : t('common.create') }}
           </button>
         </div>
@@ -306,7 +306,7 @@
           <button type="button" @click="closeEditDialog" class="btn btn-secondary">
             {{ t('common.cancel') }}
           </button>
-          <button type="submit" form="edit-promo-form" :disabled="updating" class="btn btn-primary">
+          <button type="submit" form="edit-promo-form" :disabled="updating" class="btn btn-gradient">
             {{ updating ? t('common.saving') : t('common.save') }}
           </button>
         </div>
