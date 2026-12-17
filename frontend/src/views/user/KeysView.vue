@@ -33,7 +33,7 @@
               {{ t('keys.bulkEdit.selectedCount', { count: selectedIds.length }) }}
             </span>
             <button
-              class="btn btn-primary btn-sm"
+              class="btn btn-gradient btn-sm"
               :disabled="loading"
               data-test="bulk-edit-keys"
               @click="showBulkEditModal = true"
@@ -89,7 +89,7 @@
               </button>
             </div>
           </div>
-          <button @click="showCreateModal = true" class="btn btn-primary" data-tour="keys-create-btn">
+          <button @click="showCreateModal = true" class="btn btn-gradient" data-tour="keys-create-btn">
             <Icon name="plus" size="md" class="mr-2" />
             {{ t('keys.createKey') }}
           </button>
@@ -1001,7 +1001,7 @@
             form="key-form"
             type="submit"
             :disabled="submitting"
-            class="btn btn-primary"
+            class="btn btn-gradient"
             data-tour="key-form-submit"
           >
             <svg
